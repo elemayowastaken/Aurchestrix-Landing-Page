@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurchestrix | AI Automation Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-bg: #0a0a0f;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.5);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 40%, rgba(240, 147, 251, 0.1) 0%, transparent 40%);
+            animation: bgRotate 30s linear infinite;
+        }
+
+        @keyframes bgRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: #667eea;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: #764ba2;
+            top: 60%;
+            right: 10%;
+            animation-delay: -7s;
+        }
+
+        .orb-3 {
+            width: 350px;
+            height: 350px;
+            background: #f093fb;
+            bottom: 10%;
+            left: 30%;
+            animation-delay: -14s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -50px) scale(1.1); }
+            50% { transform: translate(-30px, 30px) scale(0.9); }
+            75% { transform: translate(40px, 20px) scale(1.05); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            background: rgba(10, 10, 15, 0.8);
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 1rem 5%;
+            background: rgba(10, 10, 15, 0.95);
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 5% 80px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero h1 span {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+            opacity: 0;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--text-secondary);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Sections General */
+        section {
+            padding: 100px 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent-gradient);
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            backdrop-filter: blur(20px);
+            box-shadow: var(--glass-shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 50px rgba(31, 38, 135, 0.5);
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Pillars Section */
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pillar-card {
+            text-align: center;
+        }
+
+        .pillar-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: var(--primary-gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .pillar-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .pillar-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-category {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .product-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-tagline {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .product-features {
+            list-style: none;
+            margin: 1.5rem 0;
+            flex-grow: 1;
+        }
+
+        .product-features li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .product-features li::before {
+            content: '✓';
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .product-best-for {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* How It Works */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .step-card {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.5rem;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .step-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .step-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            text-align: center;
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .team-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .team-role {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-function {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.2);
+        }
+
+        .pricing-card.featured::after {
+            content: 'Most Popular';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-gradient);
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .pricing-tier {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-period {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .pricing-features li {
+            padding: 0.7rem 0;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 120px 5%;
+        }
+
+        .cta-box {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 4rem;
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.2) 0%, transparent 70%);
+            animation: ctaRotate 20s linear infinite;
+        }
+
+        @keyframes ctaRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .cta-box h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-box p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 5% 30px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .logo {
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .footer-contact p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Animations on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .pillars,
+            .products-grid,
+            .process-steps,
+            .team-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-box {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+
+        /* Smooth reveal delay classes */
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">Aurchestrix</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+        </ul>
+        <a href="#contact" class="cta-button">Book a Demo</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🚀 AI Automation Agency</div>
+            <h1>We build <span>AI agents</span>.<br>Not chatbots.</h1>
+            <p>AI systems that capture leads, answer customers, and remove manual work — built on tools you own. Your business is leaking time and leads. We build the systems that stop it.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">Book Free Audit</a>
+                <a href="#products" class="btn-secondary">Explore Solutions</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Pillars Section -->
+    <section id="about">
+        <div class="section-header reveal">
+            <span class="section-tag">Why Choose Us</span>
+            <h2 class="section-title">Built Different</h2>
+            <p class="section-subtitle">We don't build generic chatbots — we build AI agents that reason, decide between actions, and complete multi-step tasks end to end.</p>
+        </div>
+        <div class="pillars">
+            <div class="glass-card pillar-card reveal delay-1">
+                <div class="pillar-icon">🔐</div>
+                <h3>You Own Everything</h3>
+                <p>Systems run on your own accounts and database. If the engagement ends, the automations keep working. No locked platforms, no hostage data.</p>
+            </div>
+            <div class="glass-card pillar-card reveal delay-2">
+                <div class="pillar-icon">🌍</div>
+                <h3>Built for Real World</h3>
+                <p>Messy phone photos, mixed Telugu-English calls, free-text enquiries — systems are built to handle the inputs other agencies' demos quietly avoid.</p>
+            </div>
+            <div class="glass-card pillar-card reveal delay-3">
+                <div class="pillar-icon">🛡️</div>
+                <h3>Privacy by Default</h3>
+                <p>Personal identifiers are masked before any data is sent to an external AI model. This allows us to serve healthcare, finance, and sensitive-data clients.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="section-header reveal">
+            <span class="section-tag">Our Solutions</span>
+            <h2 class="section-title">Product Catalog</h2>
+            <p class="section-subtitle">From conversational AI agents to document automation — every system runs on infrastructure you own.</p>
+        </div>
+        <div class="products-grid">
+            <div class="glass-card product-card reveal delay-1">
+                <span class="product-category">Conversational AI Agents</span>
+                <h3>Website Chat Concierge</h3>
+                <p class="product-tagline">An AI admissions/sales counselor embedded on your site</p>
+                <ul class="product-features">
+                    <li>Custom-branded chat widget</li>
+                    <li>Knowledge base trained on your business</li>
+                    <li>Automatic lead capture & profiling</li>
+                    <li>Hot-lead escalation with instant notification</li>
+                    <li>Real-time sync to database</li>
+                </ul>
+                <p class="product-best-for">Best for: Education institutes, clinics, service businesses</p>
+            </div>
+
+            <div class="glass-card product-card reveal delay-2">
+                <span class="product-category">Conversational AI Agents</span>
+                <h3>WhatsApp / Telegram AI Agent</h3>
+                <p class="product-tagline">Two-way conversations on the channel customers already use</p>
+                <ul class="product-features">
+                    <li>Two-way conversational AI</li>
+                    <li>Per-customer conversation memory</li>
+                    <li>Lead capture & callback booking</li>
+                    <li>Human handoff when needed</li>
+                    <li>Safe message handling</li>
+                </ul>
+                <p class="product-best-for">Best for: Any business whose customers prefer messaging</p>
+            </div>
+
+            <div class="glass-card product-card reveal delay-3">
+                <span class="product-category">Voice Agents</span>
+                <h3>Voice Booking Agent</h3>
+                <p class="product-tagline">An AI receptionist that books, looks up, and cancels by phone</p>
+                <ul class="product-features">
+                    <li>Real phone number, answers 24/7</li>
+                    <li>Books, looks up, cancels by voice</li>
+                    <li>Double-booking prevention</li>
+                    <li>Bilingual: Telugu, English, Teluglish</li>
+                    <li>Post-call confirmation via WhatsApp/SMS</li>
+                </ul>
+                <p class="product-best-for">Best for: Restaurants, salons, clinics, gyms</p>
+            </div>
+
+            <div class="glass-card product-card reveal delay-1">
+                <span class="product-category">Lead & Inventory Intelligence</span>
+                <h3>Lead-to-Inventory Matcher</h3>
+                <p class="product-tagline">Three coordinated AI agents that qualify and match every lead</p>
+                <ul class="product-features">
+                    <li>Three specialised agents: qualify, select, reply</li>
+                    <li>Works against live inventory database</li>
+                    <li>Hot-swappable filtering (SQL or AI semantic)</li>
+                    <li>Dynamic shortlist sizing</li>
+                    <li>Replies with images and links</li>
+                </ul>
+                <p class="product-best-for">Best for: Real estate, auto dealers, equipment rental</p>
+            </div>
+
+            <div class="glass-card product-card reveal delay-2">
+                <span class="product-category">Document Automation</span>
+                <h3>Personalized Brochure Automation</h3>
+                <p class="product-tagline">Generate and send personalized brochures to your whole network at once</p>
+                <ul class="product-features">
+                    <li>One form generates dozens of brochures</li>
+                    <li>Each carries recipient's own details</li>
+                    <li>Automatic distribution to full contact list</li>
+                    <li>Delivery tracking & status logging</li>
+                    <li>Reusable for every new launch</li>
+                </ul>
+                <p class="product-best-for">Best for: Real estate developers, agencies, promoters</p>
+            </div>
+
+            <div class="glass-card product-card reveal delay-3">
+                <span class="product-category">Document Automation</span>
+                <h3>Document Intelligence Pipeline</h3>
+                <p class="product-tagline">Extract clean data from messy invoices, receipts, and forms</p>
+                <ul class="product-features">
+                    <li>Handles PDFs, phone photos, scanned forms</li>
+                    <li>Structured data extraction to spreadsheet</li>
+                    <li>PII masking before AI processing</li>
+                    <li>Owner summary email per document</li>
+                    <li>Anomaly flagging for unusual entries</li>
+                </ul>
+                <p class="product-best-for">Best for: CA firms, retailers, clinics</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process">
+        <div class="section-header reveal">
+            <span class="section-tag">How We Work</span>
+            <h2 class="section-title">Simple Process</h2>
+            <p class="section-subtitle">From discovery to deployment — we handle everything while you focus on your business.</p>
+        </div>
+        <div class="process-steps">
+            <div class="glass-card step-card reveal delay-1">
+                <div class="step-number">1</div>
+                <h3>We Understand</h3>
+                <p>A short call. We learn your business, find where time or leads are being lost, and decide what to build.</p>
+            </div>
+            <div class="glass-card step-card reveal delay-2">
+                <div class="step-number">2</div>
+                <h3>We Scope It</h3>
+                <p>Exact deliverables, timeline, and cost in writing. No surprises before or after.</p>
+            </div>
+            <div class="glass-card step-card reveal delay-3">
+                <div class="step-number">3</div>
+                <h3>We Build It</h3>
+                <p>We handle the entire build and setup. You stay focused on your business.</p>
+            </div>
+            <div class="glass-card step-card reveal delay-4">
+                <div class="step-number">4</div>
+                <h3>It Goes Live</h3>
+                <p>System goes live, typically within two weeks. You see hours saved and leads captured immediately.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team">
+        <div class="section-header reveal">
+            <span class="section-tag">The Builders</span>
+            <h2 class="section-title">Meet Our Team</h2>
+            <p class="section-subtitle">A founding team of four based in Visakhapatnam — building alongside our own systems, not just managing them.</p>
+        </div>
+        <div class="team-grid">
+            <div class="glass-card team-card reveal delay-1">
+                <div class="team-avatar">T</div>
+                <h3>Tadi Vishnu Sai Subhashish Reddy</h3>
+                <p class="team-role">Co-Founder & CEO</p>
+                <p class="team-function">Strategy, client relationships, sales, team management</p>
+            </div>
+            <div class="glass-card team-card reveal delay-2">
+                <div class="team-avatar">S</div>
+                <h3>Sirlapu Tanish</h3>
+                <p class="team-role">Co-Founder & CEO</p>
+                <p class="team-function">Marketing, brand, outreach, co-leads sales and pitching</p>
+            </div>
+            <div class="glass-card team-card reveal delay-3">
+                <div class="team-avatar">N</div>
+                <h3>Nalanagula Lohithaksh Akaash</h3>
+                <p class="team-role">Lead AI Architect</p>
+                <p class="team-function">Technical/AI stack decisions, architecture review, co-builds</p>
+            </div>
+            <div class="glass-card team-card reveal delay-4">
+                <div class="team-avatar">R</div>
+                <h3>Rajarshi Ghosh</h3>
+                <p class="team-role">Lead Automation Engineer</p>
+                <p class="team-function">Co-builds client workflows, maintains production systems</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <div class="section-header reveal">
+            <span class="section-tag">Transparent Pricing</span>
+            <h2 class="section-title">Investment Tiers</h2>
+            <p class="section-subtitle">One-time build fee plus optional monthly retainer. Never quoted by the hour — you pay for the outcome and the asset you keep.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="glass-card pricing-card reveal delay-1">
+                <h3 class="pricing-tier">Starter</h3>
+                <div class="pricing-price">₹15,000</div>
+                <p class="pricing-period">setup + ₹3,500/month</p>
+                <ul class="pricing-features">
+                    <li>Single agent or automation</li>
+                    <li>Website chat or messaging bot</li>
+                    <li>Basic lead capture</li>
+                    <li>Setup included</li>
+                    <li>Light monthly retainer</li>
+                </ul>
+                <a href="#contact" class="btn-primary" style="display: block; text-align: center;">Get Started</a>
+            </div>
+
+            <div class="glass-card pricing-card featured reveal delay-2">
+                <h3 class="pricing-tier">Growth</h3>
+                <div class="pricing-price">₹45,000</div>
+                <p class="pricing-period">setup + ₹9,000/month</p>
+                <ul class="pricing-features">
+                    <li>Connected system</li>
+                    <li>Conversational AI across channels</li>
+                    <li>Document intelligence</li>
+                    <li>Lead scoring & monitoring</li>
+                    <li>Standard monthly retainer</li>
+                </ul>
+                <a href="#contact" class="btn-primary" style="display: block; text-align: center;">Get Started</a>
+            </div>
+
+            <div class="glass-card pricing-card reveal delay-3">
+                <h3 class="pricing-tier">Scale</h3>
+                <div class="pricing-price">₹1,20,000</div>
+                <p class="pricing-period">setup + ₹25,000/month</p>
+                <ul class="pricing-features">
+                    <li>Full multi-agent systems</li>
+                    <li>Voice agent integration</li>
+                    <li>Lead-to-inventory orchestration</li>
+                    <li>Custom CRM & compliance pack</li>
+                    <li>Dedicated support retainer</li>
+                </ul>
+                <a href="#contact" class="btn-primary" style="display: block; text-align: center;">Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="cta-section">
+        <div class="cta-box reveal">
+            <h2>Ready to Stop Leaking Leads?</h2>
+            <p>Book a free audit call. We'll identify where you're losing time and revenue, and show you exactly what we'd build to fix it.</p>
+            <a href="mailto:aurchestrix@gmail.com" class="btn-primary">Book Free Audit →</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo">Aurchestrix</a>
+                <p>AI systems that capture leads, answer customers, and remove manual work — built on tools you own.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Industries</h4>
+                <ul>
+                    <li><a href="#">Education</a></li>
+                    <li><a href="#">Healthcare</a></li>
+                    <li><a href="#">Real Estate</a></li>
+                    <li><a href="#">Professional Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <p>📧 aurchestrix@gmail.com</p>
+                <p>📍 Visakhapatnam, Andhra Pradesh, India</p>
+                <p>🌍 Serving Local & International Markets</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Aurchestrix. All rights reserved. Built with ❤️ in Vizag.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Reveal on scroll
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            const elementVisible = 150;
+
+            reveals.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', reveal);
+        
+        // Trigger reveal on load
+        reveal();
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add parallax effect to floating orbs
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const orbs = document.querySelectorAll('.floating-orb');
+            orbs[0].style.transform = `translateY(${scrolled * 0.1}px)`;
+            orbs[1].style.transform = `translateY(${scrolled * 0.15}px)`;
+            orbs[2].style.transform = `translateY(${scrolled * 0.08}px)`;
+        });
+    </script>
+</body>
+</html>
